@@ -9,11 +9,13 @@ import com.devconnect.DevConnect.repository.SkillRepository;
 import com.devconnect.DevConnect.service.DeveloperService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Service
+@Transactional
 public class DeveloperServiceImpl implements DeveloperService {
 
     private final DeveloperRepository developerRepository;
@@ -63,7 +65,7 @@ public class DeveloperServiceImpl implements DeveloperService {
         if (developer == null)
             return null;
         if (emailOrPhoneBelongsToAnother(developer, request.getEmail(), request.getPhoneNumber()))
-            return null;
+            throw new IllegalStateException("Email or phone number already exists");
 
         developer.setName(request.getName());
         developer.setEmail(request.getEmail());
@@ -110,7 +112,7 @@ public class DeveloperServiceImpl implements DeveloperService {
         if (request.isPresent("skills"))
             replaceSkills(developer, request.getSkills());
         if (emailOrPhoneBelongsToAnother(developer, developer.getEmail(), developer.getPhoneNumber()))
-            return null;
+            throw new IllegalStateException("Email or phone number already exists");
 
         return DeveloperResponseDTO.from(developerRepository.save(developer));
     }
@@ -139,7 +141,15 @@ public class DeveloperServiceImpl implements DeveloperService {
     }
 
     private void replaceSkills(Developer developer, List<String> names) {
-        if (names == null || skillRepository == null)
+        if (names == null) {
+            if (developer.getSkills() == null) {
+                developer.addSkills(List.of());
+            } else {
+                developer.getSkills().clear();
+            }
+            return;
+        }
+        if (skillRepository == null)
             return;
         List<Skill> skills = new ArrayList<>();
         for (String name : names) {

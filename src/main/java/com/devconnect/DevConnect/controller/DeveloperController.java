@@ -57,8 +57,12 @@ public class DeveloperController {
     @PutMapping("/{id}")
     public ResponseEntity<DeveloperResponseDTO> replaceDeveloper(@PathVariable Long id,
             @Valid @RequestBody UpdateDeveloperRequestDTO request) {
-        DeveloperResponseDTO response = developerService.replaceDeveloper(id, request);
-        return response == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(response);
+        try {
+            DeveloperResponseDTO response = developerService.replaceDeveloper(id, request);
+            return response == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(response);
+        } catch (IllegalStateException exception) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).build();
+        }
     }
 
     @PatchMapping("/{id}")
@@ -69,6 +73,8 @@ public class DeveloperController {
             return response == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(response);
         } catch (IllegalArgumentException exception) {
             return ResponseEntity.badRequest().build();
+        } catch (IllegalStateException exception) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).build();
         }
     }
 }
