@@ -93,14 +93,22 @@ public class DeveloperServiceImpl implements DeveloperService {
         if (request.isPresent("yearsOfExperience") && request.getYearsOfExperience() == null)
             throw new IllegalArgumentException("yearsOfExperience cannot be null");
 
-        if (request.isPresent("name")) developer.setName(request.getName());
-        if (request.isPresent("email")) developer.setEmail(request.getEmail());
-        if (request.isPresent("phoneNumber")) developer.setPhoneNumber(request.getPhoneNumber());
-        if (request.isPresent("bio")) developer.setBio(request.getBio());
-        if (request.isPresent("yearsOfExperience")) developer.setYearsOfExperience(request.getYearsOfExperience());
-        if (request.isPresent("githubUrl")) developer.setGitHubURL(request.getGithubUrl());
-        if (request.isPresent("linkedInUrl")) developer.setLinkedInURL(request.getLinkedInUrl());
-        if (request.isPresent("skills")) replaceSkills(developer, request.getSkills());
+        if (request.isPresent("name"))
+            developer.setName(request.getName());
+        if (request.isPresent("email"))
+            developer.setEmail(request.getEmail());
+        if (request.isPresent("phoneNumber"))
+            developer.setPhoneNumber(request.getPhoneNumber());
+        if (request.isPresent("bio"))
+            developer.setBio(request.getBio());
+        if (request.isPresent("yearsOfExperience"))
+            developer.setYearsOfExperience(request.getYearsOfExperience());
+        if (request.isPresent("githubUrl"))
+            developer.setGitHubURL(request.getGithubUrl());
+        if (request.isPresent("linkedInUrl"))
+            developer.setLinkedInURL(request.getLinkedInUrl());
+        if (request.isPresent("skills"))
+            replaceSkills(developer, request.getSkills());
         if (emailOrPhoneBelongsToAnother(developer, developer.getEmail(), developer.getPhoneNumber()))
             return null;
 

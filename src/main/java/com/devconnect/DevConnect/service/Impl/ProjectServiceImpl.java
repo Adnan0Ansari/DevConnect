@@ -101,15 +101,20 @@ public class ProjectServiceImpl implements ProjectService {
         if (request.isPresent("ownerId") && request.getOwnerId() == null)
             throw new IllegalArgumentException("ownerId cannot be null");
 
-        if (request.isPresent("projectTitle")) project.setProjectTitle(request.getProjectTitle());
-        if (request.isPresent("description")) project.setDescription(request.getDescription());
-        if (request.isPresent("githubUrl")) project.setGithubUrl(request.getGithubUrl());
+        if (request.isPresent("projectTitle"))
+            project.setProjectTitle(request.getProjectTitle());
+        if (request.isPresent("description"))
+            project.setDescription(request.getDescription());
+        if (request.isPresent("githubUrl"))
+            project.setGithubUrl(request.getGithubUrl());
         if (request.isPresent("ownerId")) {
             Developer owner = resolveOwner(request.getOwnerId());
-            if (owner == null) return null;
+            if (owner == null)
+                return null;
             project.setOwner(owner);
         }
-        if (request.isPresent("techStack")) replaceTechStack(project, request.getTechStack());
+        if (request.isPresent("techStack"))
+            replaceTechStack(project, request.getTechStack());
         return ProjectResponseDTO.from(projectRepository.save(project));
     }
 
