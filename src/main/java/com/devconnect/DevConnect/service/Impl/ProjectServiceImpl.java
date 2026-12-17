@@ -94,20 +94,22 @@ public class ProjectServiceImpl implements ProjectService {
         if (project == null)
             return null;
 
-        if (request.getProjectTitle() != null)
-            project.setProjectTitle(request.getProjectTitle());
-        if (request.getDescription() != null)
-            project.setDescription(request.getDescription());
-        if (request.getGithubUrl() != null)
-            project.setGithubUrl(request.getGithubUrl());
-        if (request.getOwnerId() != null) {
+        if (request.isPresent("projectTitle") && request.getProjectTitle() == null)
+            throw new IllegalArgumentException("projectTitle cannot be null");
+        if (request.isPresent("description") && request.getDescription() == null)
+            throw new IllegalArgumentException("description cannot be null");
+        if (request.isPresent("ownerId") && request.getOwnerId() == null)
+            throw new IllegalArgumentException("ownerId cannot be null");
+
+        if (request.isPresent("projectTitle")) project.setProjectTitle(request.getProjectTitle());
+        if (request.isPresent("description")) project.setDescription(request.getDescription());
+        if (request.isPresent("githubUrl")) project.setGithubUrl(request.getGithubUrl());
+        if (request.isPresent("ownerId")) {
             Developer owner = resolveOwner(request.getOwnerId());
-            if (owner == null)
-                return null;
+            if (owner == null) return null;
             project.setOwner(owner);
         }
-        if (request.getTechStack() != null)
-            replaceTechStack(project, request.getTechStack());
+        if (request.isPresent("techStack")) replaceTechStack(project, request.getTechStack());
         return ProjectResponseDTO.from(projectRepository.save(project));
     }
 

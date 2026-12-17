@@ -64,7 +64,11 @@ public class DeveloperController {
     @PatchMapping("/{id}")
     public ResponseEntity<DeveloperResponseDTO> updateDeveloper(@PathVariable Long id,
             @Valid @RequestBody PatchDeveloperRequestDTO request) {
-        DeveloperResponseDTO response = developerService.updateDeveloper(id, request);
-        return response == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(response);
+        try {
+            DeveloperResponseDTO response = developerService.updateDeveloper(id, request);
+            return response == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(response);
+        } catch (IllegalArgumentException exception) {
+            return ResponseEntity.badRequest().build();
+        }
     }
 }

@@ -82,22 +82,25 @@ public class DeveloperServiceImpl implements DeveloperService {
         if (developer == null)
             return null;
 
-        if (request.getName() != null)
-            developer.setName(request.getName());
-        if (request.getEmail() != null)
-            developer.setEmail(request.getEmail());
-        if (request.getPhoneNumber() != null)
-            developer.setPhoneNumber(request.getPhoneNumber());
-        if (request.getBio() != null)
-            developer.setBio(request.getBio());
-        if (request.getYearsOfExperience() != null)
-            developer.setYearsOfExperience(request.getYearsOfExperience());
-        if (request.getGithubUrl() != null)
-            developer.setGitHubURL(request.getGithubUrl());
-        if (request.getLinkedInUrl() != null)
-            developer.setLinkedInURL(request.getLinkedInUrl());
-        if (request.getSkills() != null)
-            replaceSkills(developer, request.getSkills());
+        if (request.isPresent("name") && request.getName() == null)
+            throw new IllegalArgumentException("name cannot be null");
+        if (request.isPresent("email") && request.getEmail() == null)
+            throw new IllegalArgumentException("email cannot be null");
+        if (request.isPresent("phoneNumber") && request.getPhoneNumber() == null)
+            throw new IllegalArgumentException("phoneNumber cannot be null");
+        if (request.isPresent("bio") && request.getBio() == null)
+            throw new IllegalArgumentException("bio cannot be null");
+        if (request.isPresent("yearsOfExperience") && request.getYearsOfExperience() == null)
+            throw new IllegalArgumentException("yearsOfExperience cannot be null");
+
+        if (request.isPresent("name")) developer.setName(request.getName());
+        if (request.isPresent("email")) developer.setEmail(request.getEmail());
+        if (request.isPresent("phoneNumber")) developer.setPhoneNumber(request.getPhoneNumber());
+        if (request.isPresent("bio")) developer.setBio(request.getBio());
+        if (request.isPresent("yearsOfExperience")) developer.setYearsOfExperience(request.getYearsOfExperience());
+        if (request.isPresent("githubUrl")) developer.setGitHubURL(request.getGithubUrl());
+        if (request.isPresent("linkedInUrl")) developer.setLinkedInURL(request.getLinkedInUrl());
+        if (request.isPresent("skills")) replaceSkills(developer, request.getSkills());
         if (emailOrPhoneBelongsToAnother(developer, developer.getEmail(), developer.getPhoneNumber()))
             return null;
 
