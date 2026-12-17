@@ -5,6 +5,7 @@ Group A implementation for the DevConnect Spring Boot lab.
 ## Setup
 
 Requirements:
+
 - Java 17
 - Maven or the included `mvnw`
 - PostgreSQL
@@ -24,16 +25,17 @@ The application runs at `http://localhost:8080`. Database credentials are read f
 
 ### Developers
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| `POST` | `/api/v1/developers` | Create a developer |
-| `GET` | `/api/v1/developers` | List developers |
-| `GET` | `/api/v1/developers/{id}` | Retrieve a developer |
-| `PUT` | `/api/v1/developers/{id}` | Fully replace a developer |
-| `PATCH` | `/api/v1/developers/{id}` | Partially update a developer |
-| `GET` | `/api/v1/developers/search?skill={skill}` | Search developers by skill |
+| Method  | Endpoint                                  | Purpose                      |
+| ------- | ----------------------------------------- | ---------------------------- |
+| `POST`  | `/api/v1/developers`                      | Create a developer           |
+| `GET`   | `/api/v1/developers`                      | List developers              |
+| `GET`   | `/api/v1/developers/{id}`                 | Retrieve a developer         |
+| `PUT`   | `/api/v1/developers/{id}`                 | Fully replace a developer    |
+| `PATCH` | `/api/v1/developers/{id}`                 | Partially update a developer |
+| `GET`   | `/api/v1/developers/search?skill={skill}` | Search developers by skill   |
 
 Developer create/full-update fields:
+
 - `name`: required string, 2-100 characters
 - `email`: required valid email
 - `phoneNumber`: required E.164 phone number
@@ -50,17 +52,18 @@ PATCH omission leaves fields unchanged. Explicit `null` is rejected for `name`, 
 
 ### Projects
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| `POST` | `/api/v1/projects` | Create a project |
-| `GET` | `/api/v1/projects` | List projects |
-| `GET` | `/api/v1/projects/{id}` | Retrieve a project |
-| `PUT` | `/api/v1/projects/{id}` | Fully replace a project |
-| `PATCH` | `/api/v1/projects/{id}` | Partially update a project |
-| `GET` | `/api/v1/projects/search?skill={skill}` | Search projects by technology skill |
-| `GET` | `/api/v1/projects/developers/{id}` | Retrieve projects owned by or containing a developer |
+| Method  | Endpoint                                | Purpose                                              |
+| ------- | --------------------------------------- | ---------------------------------------------------- |
+| `POST`  | `/api/v1/projects`                      | Create a project                                     |
+| `GET`   | `/api/v1/projects`                      | List projects                                        |
+| `GET`   | `/api/v1/projects/{id}`                 | Retrieve a project                                   |
+| `PUT`   | `/api/v1/projects/{id}`                 | Fully replace a project                              |
+| `PATCH` | `/api/v1/projects/{id}`                 | Partially update a project                           |
+| `GET`   | `/api/v1/projects/search?skill={skill}` | Search projects by technology skill                  |
+| `GET`   | `/api/v1/projects/developers/{id}`      | Retrieve projects owned by or containing a developer |
 
 Project create/full-update fields:
+
 - `projectTitle`: required string
 - `description`: required string
 - `ownerId`: required existing developer ID
