@@ -24,14 +24,16 @@ public class DeveloperController {
     public ResponseEntity<List<DeveloperResponseDTO>> getDevelopers() {
         List<DeveloperResponseDTO> developers = developerService.getAllDevelopers();
         return developers == null || developers.isEmpty()
-                ? ResponseEntity.notFound().build() : ResponseEntity.ok(developers);
+                ? ResponseEntity.notFound().build()
+                : ResponseEntity.ok(developers);
     }
 
     @GetMapping("/search")
     public ResponseEntity<List<DeveloperResponseDTO>> getDeveloperBySkill(@RequestParam String skill) {
         List<DeveloperResponseDTO> developers = developerService.getDevelopersBySkill(skill);
         return developers == null || developers.isEmpty()
-                ? ResponseEntity.notFound().build() : ResponseEntity.ok(developers);
+                ? ResponseEntity.notFound().build()
+                : ResponseEntity.ok(developers);
     }
 
     @GetMapping("/{id}")
@@ -54,14 +56,14 @@ public class DeveloperController {
 
     @PutMapping("/{id}")
     public ResponseEntity<DeveloperResponseDTO> replaceDeveloper(@PathVariable Long id,
-                                                                  @Valid @RequestBody UpdateDeveloperRequestDTO request) {
+            @Valid @RequestBody UpdateDeveloperRequestDTO request) {
         DeveloperResponseDTO response = developerService.replaceDeveloper(id, request);
         return response == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(response);
     }
 
     @PatchMapping("/{id}")
     public ResponseEntity<DeveloperResponseDTO> updateDeveloper(@PathVariable Long id,
-                                                                @Valid @RequestBody PatchDeveloperRequestDTO request) {
+            @Valid @RequestBody PatchDeveloperRequestDTO request) {
         DeveloperResponseDTO response = developerService.updateDeveloper(id, request);
         return response == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(response);
     }

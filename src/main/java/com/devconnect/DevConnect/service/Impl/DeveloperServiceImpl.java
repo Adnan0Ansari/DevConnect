@@ -60,8 +60,10 @@ public class DeveloperServiceImpl implements DeveloperService {
     @Override
     public DeveloperResponseDTO replaceDeveloper(Long id, UpdateDeveloperRequestDTO request) {
         Developer developer = developerRepository.findById(id).orElse(null);
-        if (developer == null) return null;
-        if (emailOrPhoneBelongsToAnother(developer, request.getEmail(), request.getPhoneNumber())) return null;
+        if (developer == null)
+            return null;
+        if (emailOrPhoneBelongsToAnother(developer, request.getEmail(), request.getPhoneNumber()))
+            return null;
 
         developer.setName(request.getName());
         developer.setEmail(request.getEmail());
@@ -77,17 +79,27 @@ public class DeveloperServiceImpl implements DeveloperService {
     @Override
     public DeveloperResponseDTO updateDeveloper(Long id, PatchDeveloperRequestDTO request) {
         Developer developer = developerRepository.findById(id).orElse(null);
-        if (developer == null) return null;
+        if (developer == null)
+            return null;
 
-        if (request.getName() != null) developer.setName(request.getName());
-        if (request.getEmail() != null) developer.setEmail(request.getEmail());
-        if (request.getPhoneNumber() != null) developer.setPhoneNumber(request.getPhoneNumber());
-        if (request.getBio() != null) developer.setBio(request.getBio());
-        if (request.getYearsOfExperience() != null) developer.setYearsOfExperience(request.getYearsOfExperience());
-        if (request.getGithubUrl() != null) developer.setGitHubURL(request.getGithubUrl());
-        if (request.getLinkedInUrl() != null) developer.setLinkedInURL(request.getLinkedInUrl());
-        if (request.getSkills() != null) replaceSkills(developer, request.getSkills());
-        if (emailOrPhoneBelongsToAnother(developer, developer.getEmail(), developer.getPhoneNumber())) return null;
+        if (request.getName() != null)
+            developer.setName(request.getName());
+        if (request.getEmail() != null)
+            developer.setEmail(request.getEmail());
+        if (request.getPhoneNumber() != null)
+            developer.setPhoneNumber(request.getPhoneNumber());
+        if (request.getBio() != null)
+            developer.setBio(request.getBio());
+        if (request.getYearsOfExperience() != null)
+            developer.setYearsOfExperience(request.getYearsOfExperience());
+        if (request.getGithubUrl() != null)
+            developer.setGitHubURL(request.getGithubUrl());
+        if (request.getLinkedInUrl() != null)
+            developer.setLinkedInURL(request.getLinkedInUrl());
+        if (request.getSkills() != null)
+            replaceSkills(developer, request.getSkills());
+        if (emailOrPhoneBelongsToAnother(developer, developer.getEmail(), developer.getPhoneNumber()))
+            return null;
 
         return DeveloperResponseDTO.from(developerRepository.save(developer));
     }
@@ -109,17 +121,20 @@ public class DeveloperServiceImpl implements DeveloperService {
 
     private boolean emailOrPhoneBelongsToAnother(Developer developer, String email, String phone) {
         var byEmail = developerRepository.findByEmail(email);
-        if (byEmail.isPresent() && !byEmail.get().getDeveloperId().equals(developer.getDeveloperId())) return true;
+        if (byEmail.isPresent() && !byEmail.get().getDeveloperId().equals(developer.getDeveloperId()))
+            return true;
         var byPhone = developerRepository.findByPhoneNumber(phone);
         return byPhone.isPresent() && !byPhone.get().getDeveloperId().equals(developer.getDeveloperId());
     }
 
     private void replaceSkills(Developer developer, List<String> names) {
-        if (names == null || skillRepository == null) return;
+        if (names == null || skillRepository == null)
+            return;
         List<Skill> skills = new ArrayList<>();
         for (String name : names) {
             String trimmed = name == null ? "" : name.trim();
-            if (trimmed.isEmpty()) continue;
+            if (trimmed.isEmpty())
+                continue;
             skills.add(skillRepository.findByNameIgnoreCase(trimmed)
                     .orElseGet(() -> skillRepository.save(new Skill(trimmed, "General"))));
         }

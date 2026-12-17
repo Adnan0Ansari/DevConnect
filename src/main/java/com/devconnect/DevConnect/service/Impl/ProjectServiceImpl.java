@@ -28,7 +28,7 @@ public class ProjectServiceImpl implements ProjectService {
 
     @Autowired
     public ProjectServiceImpl(ProjectRepository projectRepository, DeveloperRepository developerRepository,
-                              SkillRepository skillRepository) {
+            SkillRepository skillRepository) {
         this.projectRepository = projectRepository;
         this.developerRepository = developerRepository;
         this.skillRepository = skillRepository;
@@ -61,7 +61,8 @@ public class ProjectServiceImpl implements ProjectService {
     @Override
     public ProjectResponseDTO createProject(CreateProjectRequestDTO request) {
         Developer owner = resolveOwner(request.getOwnerId());
-        if (owner == null) return null;
+        if (owner == null)
+            return null;
 
         Project project = new Project();
         project.setProjectTitle(request.getProjectTitle());
@@ -76,7 +77,8 @@ public class ProjectServiceImpl implements ProjectService {
     public ProjectResponseDTO replaceProject(Long id, UpdateProjectRequestDTO request) {
         Project project = projectRepository.findById(id).orElse(null);
         Developer owner = resolveOwner(request.getOwnerId());
-        if (project == null || owner == null) return null;
+        if (project == null || owner == null)
+            return null;
 
         project.setProjectTitle(request.getProjectTitle());
         project.setDescription(request.getDescription());
@@ -89,22 +91,29 @@ public class ProjectServiceImpl implements ProjectService {
     @Override
     public ProjectResponseDTO updateProject(Long id, PatchProjectRequestDTO request) {
         Project project = projectRepository.findById(id).orElse(null);
-        if (project == null) return null;
+        if (project == null)
+            return null;
 
-        if (request.getProjectTitle() != null) project.setProjectTitle(request.getProjectTitle());
-        if (request.getDescription() != null) project.setDescription(request.getDescription());
-        if (request.getGithubUrl() != null) project.setGithubUrl(request.getGithubUrl());
+        if (request.getProjectTitle() != null)
+            project.setProjectTitle(request.getProjectTitle());
+        if (request.getDescription() != null)
+            project.setDescription(request.getDescription());
+        if (request.getGithubUrl() != null)
+            project.setGithubUrl(request.getGithubUrl());
         if (request.getOwnerId() != null) {
             Developer owner = resolveOwner(request.getOwnerId());
-            if (owner == null) return null;
+            if (owner == null)
+                return null;
             project.setOwner(owner);
         }
-        if (request.getTechStack() != null) replaceTechStack(project, request.getTechStack());
+        if (request.getTechStack() != null)
+            replaceTechStack(project, request.getTechStack());
         return ProjectResponseDTO.from(projectRepository.save(project));
     }
 
     private Developer resolveOwner(Long ownerId) {
-        if (ownerId == null || developerRepository == null) return null;
+        if (ownerId == null || developerRepository == null)
+            return null;
         return developerRepository.findById(ownerId).orElse(null);
     }
 
@@ -113,12 +122,14 @@ public class ProjectServiceImpl implements ProjectService {
             project.setTechStack(List.of());
             return;
         }
-        if (skillRepository == null) return;
+        if (skillRepository == null)
+            return;
 
         List<Skill> skills = new ArrayList<>();
         for (String name : names) {
             String trimmed = name == null ? "" : name.trim();
-            if (trimmed.isEmpty()) continue;
+            if (trimmed.isEmpty())
+                continue;
             skills.add(skillRepository.findByNameIgnoreCase(trimmed)
                     .orElseGet(() -> skillRepository.save(new Skill(trimmed, "Technology"))));
         }

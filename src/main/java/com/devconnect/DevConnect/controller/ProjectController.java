@@ -24,21 +24,24 @@ public class ProjectController {
     public ResponseEntity<List<ProjectResponseDTO>> getAllProjects() {
         List<ProjectResponseDTO> projects = projectService.getAllProjects();
         return projects == null || projects.isEmpty()
-                ? ResponseEntity.notFound().build() : ResponseEntity.ok(projects);
+                ? ResponseEntity.notFound().build()
+                : ResponseEntity.ok(projects);
     }
 
     @GetMapping("/search")
     public ResponseEntity<List<ProjectResponseDTO>> getProjectsBySkill(@RequestParam String skill) {
         List<ProjectResponseDTO> projects = projectService.getProjectsBySkill(skill);
         return projects == null || projects.isEmpty()
-                ? ResponseEntity.notFound().build() : ResponseEntity.ok(projects);
+                ? ResponseEntity.notFound().build()
+                : ResponseEntity.ok(projects);
     }
 
     @GetMapping("/developers/{id}")
     public ResponseEntity<List<ProjectResponseDTO>> getProjectsByDeveloperId(@PathVariable Long id) {
         List<ProjectResponseDTO> projects = projectService.getProjectsByDeveloperId(id);
         return projects == null || projects.isEmpty()
-                ? ResponseEntity.notFound().build() : ResponseEntity.ok(projects);
+                ? ResponseEntity.notFound().build()
+                : ResponseEntity.ok(projects);
     }
 
     @GetMapping("/{id}")
@@ -61,14 +64,14 @@ public class ProjectController {
 
     @PutMapping("/{id}")
     public ResponseEntity<ProjectResponseDTO> replaceProject(@PathVariable Long id,
-                                                              @Valid @RequestBody UpdateProjectRequestDTO request) {
+            @Valid @RequestBody UpdateProjectRequestDTO request) {
         ProjectResponseDTO response = projectService.replaceProject(id, request);
         return response == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(response);
     }
 
     @PatchMapping("/{id}")
     public ResponseEntity<ProjectResponseDTO> updateProject(@PathVariable Long id,
-                                                             @Valid @RequestBody PatchProjectRequestDTO request) {
+            @Valid @RequestBody PatchProjectRequestDTO request) {
         ProjectResponseDTO response = projectService.updateProject(id, request);
         return response == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(response);
     }
